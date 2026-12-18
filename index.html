@@ -22,6 +22,205 @@
   />
 
   <style>
+    /* Navbar: nama kiri, menu tengah, ikon sosial kanan */
+.navbar-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.nav-social {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.nav-social a {
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.nav-social a:hover,
+.nav-social a:focus-visible {
+  color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.nav-social svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* tombol tema ada di pojok kiri, beri ruang agar tidak menimpa nama */
+@media (max-width: 1180px) {
+  .brand {
+    padding-left: 52px;
+  }
+}
+
+/* HP: nama + ikon di baris atas, menu di baris bawah */
+@media (max-width: 640px) {
+  .navbar-inner {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "brand social"
+      "nav nav";
+    gap: 10px 16px;
+  }
+
+  .brand { grid-area: brand; }
+  .navbar-inner nav { grid-area: nav; }
+  .nav-social { grid-area: social; }
+}
+    /* =========================================
+   10. POLISH TAMBAHAN (hapus blok ini kalau tidak cocok)
+   ========================================= */
+
+/* Hero: latar gradasi + pola titik */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 50% at 85% 10%, rgba(37, 99, 235, 0.12), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 5% 90%, rgba(124, 58, 237, 0.08), transparent 70%);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+  pointer-events: none;
+}
+
+.hero > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Nama dengan warna gradasi */
+.hero-name {
+  background: linear-gradient(90deg, var(--text) 35%, var(--primary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Foto dengan bingkai bergeser */
+.hero-photo-frame {
+  border: 2px solid var(--surface);
+  box-shadow:
+    14px 14px 0 var(--primary-soft),
+    0 24px 40px -20px rgba(37, 99, 235, 0.35);
+}
+
+/* Tombol utama */
+.btn-primary {
+  box-shadow: 0 6px 16px -6px rgba(37, 99, 235, 0.5);
+}
+
+/* Menu navbar: garis bawah animasi */
+.nav-links a {
+  position: relative;
+  padding-block: 4px;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  transition: width 0.25s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a:focus-visible::after {
+  width: 100%;
+}
+
+/* Label section: garis aksen */
+.section-eyebrow::after {
+  content: "";
+  display: inline-block;
+  width: 40px;
+  height: 2px;
+  margin-left: 12px;
+  vertical-align: middle;
+  background: var(--primary);
+  opacity: 0.45;
+}
+
+/* Section Skills diberi latar berbeda */
+#skills {
+  background-color: var(--surface);
+  border-block: 1px solid var(--border);
+}
+
+#skills .skill-category {
+  background-color: var(--bg);
+}
+
+/* Card skills: garis aksen + efek hover */
+.skill-category {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+    border-color 0.2s ease, background-color 0.25s ease;
+}
+
+.skill-category::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), #7c3aed);
+}
+
+.skill-category:hover {
+  transform: translateY(-3px);
+  border-color: rgba(37, 99, 235, 0.35);
+  box-shadow: var(--shadow-hover);
+}
+
+.skill-tag {
+  transition: background-color 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.skill-tag:hover {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+/* About card: garis aksen di kiri */
+.about-card {
+  border-left: 4px solid var(--primary);
+}
+
+/* Foto proyek: zoom halus saat hover */
+.project-thumb img {
+  transition: transform 0.35s ease;
+}
+
+.project-card:hover .project-thumb img {
+  transform: scale(1.03);
+}
+
+/* Footer */
+.footer {
+  background-color: var(--surface);
+}
     /* =========================================
        1. DESIGN TOKENS & RESET
        ========================================= */
@@ -784,27 +983,52 @@
 
   <!-- ================= HEADER / NAVIGASI ================= -->
   <header class="navbar">
-    <div class="container navbar-inner">
-      <a href="#hero" class="brand">
+  <div class="container navbar-inner">
+    <a href="#hero" class="brand"></a>
+
+    <nav aria-label="Navigasi utama">
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-social">
+      <a
+        href="https://www.linkedin.com/in/nindya-dwi-lestari/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="LinkedIn Nindya"
+        title="LinkedIn"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+          <rect x="2" y="9" width="4" height="12"/>
+          <circle cx="4" cy="4" r="2"/>
+        </svg>
       </a>
-      <nav aria-label="Navigasi utama">
-        <ul class="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
+      <a
+        href="https://github.com/Nindya230405"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="GitHub Nindya"
+        title="GitHub"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+        </svg>
+      </a>
     </div>
-  </header>
+  </div>
+</header>
 
   <main>
     <!-- ================= HERO SECTION ================= -->
     <section id="hero" class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="status-badge">
-          </div>
           <h1 class="hero-name">Nindya Dwi Lestari</h1>
           <p class="hero-role">Junior Fullstack Developer</p>
           <p class="hero-tagline">
@@ -889,6 +1113,7 @@
             <div class="skill-tags">
               <span class="skill-tag">REST API</span>
               <span class="skill-tag">MySQL</span>
+              <span class="skill-tag">Supabase</span>
             </div>
           </div>
         </div>
