@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nindya Dwi Lestari — Junior Fullstack Developer</title>
+  <meta
+    name="description"
+    content="CV Landing Page Nindya Dwi Lestari, mahasiswa semester 7 dan Junior Fullstack Developer (JavaScript, REST API, MySQL)."
+  />
+  <script>
+    document.documentElement.dataset.theme =
+      localStorage.getItem("theme") === "dark" ? "dark" : "light";
+  </script>
+
+  <!-- Font modern: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =========================================
+       1. DESIGN TOKENS & RESET
+       ========================================= */
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --bg: #f8fafc;
+      --navbar-bg: rgba(248, 250, 252, 0.88);
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-full: 9999px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-hover: 0 12px 24px -8px rgba(37, 99, 235, 0.16);
+      --container-max: 1100px;
+      --filter-accent: #7c3aed;
+      color-scheme: light;
+    }
+
+    [data-theme="dark"] {
+      --primary: #60a5fa;
+      --primary-hover: #93c5fd;
+      --primary-soft: rgba(37, 99, 235, 0.18);
+      --bg: #0f172a;
+      --navbar-bg: rgba(15, 23, 42, 0.88);
+      --surface: #1e293b;
+      --surface-subtle: #334155;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --success: #34d399;
+      --success-bg: rgba(6, 78, 59, 0.55);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.24);
+      --shadow-hover: 0 12px 24px -8px rgba(0, 0, 0, 0.45);
+      --filter-accent: #a78bfa;
+      color-scheme: dark;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .theme-toggle {
+      position: fixed;
+      top: 14px;
+      left: 16px;
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-full);
+      background-color: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease,
+        border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      transform: translateY(-1px);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .theme-toggle:focus-visible {
+      outline: 3px solid rgba(37, 99, 235, 0.4);
+      outline-offset: 3px;
+    }
+
+    .theme-toggle svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .theme-toggle .moon-icon,
+    [data-theme="dark"] .theme-toggle .sun-icon {
+      display: none;
+    }
+
+    [data-theme="dark"] .theme-toggle .moon-icon {
+      display: block;
+    }
+
+    input,
+    select,
+    textarea {
+      border-color: var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      transition: background-color 0.25s ease, color 0.25s ease,
+        border-color 0.25s ease;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    select option {
+      background-color: var(--surface);
+      color: var(--text);
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    .section {
+      padding-block: 76px;
+    }
+
+    .section-header {
+      margin-bottom: 36px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .section-subtitle {
+      margin-top: 8px;
+      color: var(--text-secondary);
+      max-width: 60ch;
+    }
+
+    /* =========================================
+       2. HEADER / NAVBAR
+       ========================================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--navbar-bg);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--radius-full);
+      background-color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--primary);
+    }
+
+    /* =========================================
+       3. HERO SECTION (SPLIT + FOTO)
+       ========================================= */
+    .hero {
+      padding-block: 64px 76px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      background-color: var(--success-bg);
+      color: var(--success);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--radius-full);
+      background-color: var(--success);
+    }
+
+    .hero-name {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .hero-role {
+      margin-top: 10px;
+      font-size: clamp(1.125rem, 2vw, 1.375rem);
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .hero-tagline {
+      margin-top: 16px;
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 54ch;
+    }
+
+    .hero-actions {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease,
+        transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid rgba(37, 99, 235, 0.35);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.45);
+    }
+
+    .btn-outline {
+      background-color: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .hero-photo-wrapper {
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-photo-frame {
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 4 / 5;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* =========================================
+       4. ABOUT SECTION
+       ========================================= */
+    .about-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      max-width: 780px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .about-card p {
+      color: var(--text-secondary);
+      font-size: 1.03rem;
+    }
+
+    .about-card p + p {
+      margin-top: 14px;
+    }
+
+    /* =========================================
+       5. SKILLS SECTION (TAG PER KATEGORI)
+       ========================================= */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .skill-category {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .skill-category-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      background-color: var(--primary-soft);
+      color: var(--primary-hover);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      border: 1px solid rgba(37, 99, 235, 0.14);
+    }
+
+    /* =========================================
+       6. PROJECTS SECTION (GRID 3 KARTU)
+       ========================================= */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .project-filters {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 240px;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .project-filter-control {
+      width: 100%;
+      min-width: 0;
+      min-height: 48px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background-color: var(--surface);
+      color: var(--text);
+      font: inherit;
+      transition: background-color 0.25s ease, color 0.25s ease,
+        border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .project-filter-control:focus {
+      border-color: var(--filter-accent);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.18);
+    }
+
+    .project-filter-control::placeholder {
+      color: var(--text-muted);
+    }
+
+    .project-empty {
+      padding: 24px;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    .about-card,
+    .skill-category,
+    .project-thumb,
+    .skill-tag,
+    .stack-pill {
+      transition: background-color 0.25s ease, color 0.25s ease,
+        border-color 0.25s ease;
+    }
+
+    .project-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.25s ease, color 0.25s ease,
+        transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(37, 99, 235, 0.35);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .project-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    /* latar: gambar yang sama, di-blur */
+    .project-thumb::before {
+      content: "";
+      position: absolute;
+      inset: -24px;
+      background-image: var(--thumb-img);
+      background-size: cover;
+      background-position: center;
+      filter: blur(22px);
+    }
+
+    /* gambar utama: utuh, tidak terpotong */
+    .project-thumb img {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .project-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .project-desc {
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .project-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .stack-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      background-color: var(--surface-subtle);
+      color: var(--text-secondary);
+    }
+
+    .project-links {
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .project-link {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    /* =========================================
+       7. CONTACT SECTION (FORM)
+       ========================================= */
+    .contact-intro {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      max-width: 60ch;
+      margin-bottom: 28px;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      max-width: 780px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 16px 20px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background-color: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 1rem;
+      transition: background-color 0.25s ease, color 0.25s ease,
+        border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    }
+
+    textarea.form-control {
+      min-height: 200px;
+      resize: vertical;
+    }
+
+    .contact-form .btn {
+      align-self: flex-start;
+      padding: 14px 26px;
+      border-radius: 8px;
+    }
+
+    .form-status {
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+    }
+
+    .form-status[hidden] {
+      display: none;
+    }
+
+    /* =========================================
+       8. FOOTER
+       ========================================= */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding-block: 28px;
+      text-align: center;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       9. RESPONSIVE BREAKPOINTS (1 KOLOM DI HP)
+       ========================================= */
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .hero-photo-wrapper {
+        order: -1;
+        justify-content: flex-start;
+      }
+
+      .hero-photo-frame {
+        max-width: 240px;
+        aspect-ratio: 1 / 1;
+      }
+
+      .skills-grid,
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .project-filters {
+        grid-template-columns: minmax(0, 1fr) minmax(128px, 42%);
+        gap: 8px;
+      }
+
+      .project-filter-control {
+        padding-inline: 10px;
+      }
+
+      .nav-links {
+        padding-left: 50px;
+      }
+
+      .section {
+        padding-block: 52px;
+      }
+
+      .hero {
+        padding-block: 40px 52px;
+      }
+
+      .navbar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-block: 12px;
+        gap: 10px;
+      }
+
+      .nav-links {
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      /* Memastikan semua grid menjadi 1 kolom di HP */
+      .skills-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-card {
+        padding: 24px;
+      }
+
+      .hero-actions {
+        width: 100%;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button
+    class="theme-toggle"
+    type="button"
+    aria-label="Aktifkan mode gelap"
+    aria-pressed="false"
+    title="Ganti tema"
+  >
+    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+    </svg>
+    <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path>
+    </svg>
+  </button>
+
+  <!-- ================= HEADER / NAVIGASI ================= -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#hero" class="brand">
+      </a>
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO SECTION ================= -->
+    <section id="hero" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="status-badge">
+          </div>
+          <h1 class="hero-name">Nindya Dwi Lestari</h1>
+          <p class="hero-role">Junior Fullstack Developer</p>
+          <p class="hero-tagline">
+            Membangun aplikasi web yang rapi, cepat, dan terstruktur—mulai dari
+            antarmuka pengguna hingga REST API dan database MySQL.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">Lihat Project</a>
+            <a href="#contact" class="btn btn-outline">Hubungi Saya</a>
+          </div>
+        </div>
+
+        <div class="hero-photo-wrapper">
+          <div class="hero-photo-frame">
+            <!-- Ganti src di bawah ini dengan foto profil aslimu, misal: "foto-nindya.jpg" -->
+            <img
+              src="foto_portofolio.jpeg"
+              alt="Foto profil Nindya Dwi Lestari"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT SECTION ================= -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">01. About</span>
+          <h2 class="section-title">Tentang Saya</h2>
+        </div>
+        <div class="about-card">
+          <p>
+            Saya adalah mahasiswa semester 7 yang memiliki minat kuat di bidang
+            pengembangan web dan siap berkarier sebagai Junior Fullstack
+            Developer. Selama masa studi, saya terbiasa membangun aplikasi web
+            secara menyeluruh dari merancang tampilan antarmuka yang nyaman
+            digunakan hingga mengelola logika backend dan database.
+          </p>
+          <p>
+            Dengan bekal JavaScript, perancangan REST API, dan pengelolaan data
+            menggunakan MySQL, saya senang mengubah kebutuhan pengguna menjadi
+            solusi digital yang bersih dan fungsional.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS SECTION ================= -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">02. Skills</span>
+          <h2 class="section-title">Keahlian Teknis</h2>
+          <p class="section-subtitle">
+            Teknologi dan fondasi pengembangan web yang saya gunakan dalam
+            membangun proyek.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-category">
+            <h3 class="skill-category-title">Peran &amp; Fokus</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Fullstack Developer</span>
+              <span class="skill-tag">Web Development</span>
+            </div>
+          </div>
+
+          <div class="skill-category">
+            <h3 class="skill-category-title">Bahasa &amp; Frontend</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">JavaScript</span>
+              <span class="skill-tag">HTML5</span>
+              <span class="skill-tag">CSS3</span>
+              <span class="skill-tag">React</span>
+            </div>
+          </div>
+
+          <div class="skill-category">
+            <h3 class="skill-category-title">Backend &amp; Database</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">REST API</span>
+              <span class="skill-tag">MySQL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS SECTION ================= -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">03. Projects</span>
+          <h2 class="section-title">Proyek Pilihan</h2>
+          <p class="section-subtitle">
+            Beberapa proyek yang menunjukkan kemampuan saya menghubungkan
+            tampilan web, REST API, dan database MySQL.
+          </p>
+        </div>
+
+        <!-- Container ini diisi otomatis oleh JavaScript dari array projects -->
+        <div class="project-filters" role="search" aria-label="Filter proyek">
+          <input
+            id="project-search"
+            class="project-filter-control"
+            type="search"
+            placeholder="Cari proyek..."
+            aria-label="Cari proyek"
+          />
+          <select
+            id="category-filter"
+            class="project-filter-control"
+            aria-label="Filter kategori"
+          >
+            <option value="all">Semua Kategori</option>
+            <option value="ui-ux">UI/UX Design</option>
+            <option value="web-development">Web Development</option>
+          </select>
+        </div>
+        <div id="projects-grid" class="projects-grid"></div>
+        <p id="project-empty" class="project-empty" aria-live="polite" hidden>
+          Tidak ada proyek yang cocok dengan pencarian.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT SECTION (FORM) ================= -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">04. Contact</span>
+          <h2 class="section-title">Mari Terhubung</h2>
+        </div>
+
+        <p class="contact-intro">
+          Saya senang mendengar kabar darimu! Baik untuk proyek, peluang kerja
+          Junior Developer, atau sekadar menyapa - silakan tinggalkan pesan.
+        </p>
+
+        <form id="contact-form" class="contact-form" novalidate>
+          <input
+            id="contact-name"
+            class="form-control"
+            type="text"
+            name="name"
+            placeholder="Nama Kamu"
+            autocomplete="name"
+            aria-label="Nama kamu"
+            required
+          />
+          <input
+            id="contact-email"
+            class="form-control"
+            type="email"
+            name="email"
+            placeholder="Email Kamu"
+            autocomplete="email"
+            aria-label="Email kamu"
+            required
+          />
+          <textarea
+            id="contact-message"
+            class="form-control"
+            name="message"
+            placeholder="Pesan Kamu"
+            aria-label="Pesan kamu"
+            required
+          ></textarea>
+          <button type="submit" class="btn btn-primary">Kirim Pesan</button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Nindya Dwi Lestari — Junior Fullstack Developer</p>
+    </div>
+  </footer>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    // 1. Data proyek disimpan dalam array JavaScript.
+    // Ganti judul, deskripsi, image, stack, dan link sesuai proyek aslimu.
+    const projects = [
+      {
+        title: "Kick Arena: Aplikasi Booking Mini Soccer",
+        category: "ui-ux",
+        description:
+          "Desain UI/UX aplikasi mobile untuk booking lapangan mini soccer dan mengatur jadwal mabar tim, dengan tampilan sporty dan alur yang mudah digunakan.",
+        stack: ["UI/UX Design", "Mobile App", "Figma"],
+        image:
+          "kick_arena.jpeg",
+      },
+      {
+        title: "Payroll Web App",
+        category: "web-development",
+        description:
+          "Aplikasi web admin untuk mengelola data karyawan dan penggajian bulanan, lengkap dengan dashboard ringkasan dan grafik.",
+        stack: ["CI4", "MySQL", "CSS", "JavaScript", "HTML"],
+        image:
+          "payroll_web.jpeg",
+        link: "https://github.com/"
+      },
+      {
+        title: "Katalog Online",
+        category: "web-development",
+        description:
+          "Aplikasi web katalog digital untuk Frozen Food Violet yang memudahkan pelanggan mencari menu favorit berdasarkan kategori dan memesan instan melalui WhatsApp.",
+        stack: ["REST API", "React"],
+        image:
+          "katalog_frozen.jpeg",
+        link: "https://github.com/"
+      }
+    ];
+
+    // 2. Satu fungsi khusus untuk membuat 1 kartu project dari data object
+    function createProjectCard(project) {
+      const card = document.createElement("article");
+      card.className = "project-card";
+
+      // Thumbnail project
+      const thumb = document.createElement("div");
+      thumb.className = "project-thumb";
+      thumb.style.setProperty("--thumb-img", 'url("' + project.image + '")');
+      const img = document.createElement("img");
+      img.src = project.image;
+      img.alt = "Preview " + project.title;
+      img.loading = "lazy";
+      thumb.appendChild(img);
+
+      // Konten kartu
+      const body = document.createElement("div");
+      body.className = "project-body";
+
+      const title = document.createElement("h3");
+      title.className = "project-title";
+      title.textContent = project.title;
+
+      const desc = document.createElement("p");
+      desc.className = "project-desc";
+      desc.textContent = project.description;
+
+      // Stack tags
+      const stackContainer = document.createElement("div");
+      stackContainer.className = "project-stack";
+      project.stack.forEach(function (tech) {
+        const pill = document.createElement("span");
+        pill.className = "stack-pill";
+        pill.textContent = tech;
+        stackContainer.appendChild(pill);
+      });
+
+      // Link project
+      const links = document.createElement("div");
+      links.className = "project-links";
+      const link = document.createElement("a");
+      link.className = "project-link";
+      link.href = project.link;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      links.appendChild(link);
+
+      body.append(title, desc, stackContainer, links);
+      card.append(thumb, body);
+
+      return card;
+    }
+
+    // 3. Render seluruh project dari array ke dalam grid
+    const projectsGrid = document.getElementById("projects-grid");
+    const projectSearch = document.getElementById("project-search");
+    const categoryFilter = document.getElementById("category-filter");
+    const projectEmpty = document.getElementById("project-empty");
+
+    function renderProjects() {
+      const query = projectSearch.value.trim().toLowerCase();
+      const category = categoryFilter.value;
+      const filteredProjects = projects.filter(function (project) {
+        const matchesCategory =
+          category === "all" || project.category === category;
+        const searchableText = [
+          project.title,
+          project.description,
+          project.category,
+          project.stack.join(" "),
+        ]
+          .join(" ")
+          .toLowerCase();
+
+        return matchesCategory && searchableText.includes(query);
+      });
+
+      projectsGrid.replaceChildren();
+      filteredProjects.forEach(function (project) {
+        projectsGrid.appendChild(createProjectCard(project));
+      });
+      projectEmpty.hidden = filteredProjects.length > 0;
+    }
+
+    projectSearch.addEventListener("input", renderProjects);
+    categoryFilter.addEventListener("change", renderProjects);
+    renderProjects();
+
+    // 4. Form kontak: membuka aplikasi email dengan pesan yang sudah terisi.
+    // Ganti alamat email di bawah ini dengan emailmu yang aktif.
+    const CONTACT_EMAIL = "emailkamu@gmail.com";
+
+    const contactForm = document.getElementById("contact-form");
+    const formStatus = document.getElementById("form-status");
+
+    contactForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const name = document.getElementById("contact-name").value.trim();
+      const email = document.getElementById("contact-email").value.trim();
+      const message = document.getElementById("contact-message").value.trim();
+
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      formStatus.hidden = false;
+
+      if (!name || !emailValid || !message) {
+        formStatus.textContent =
+          "Mohon isi nama, email yang valid, dan pesan terlebih dahulu.";
+        return;
+      }
+
+      const subject = "Pesan dari " + name + " (via website)";
+      const body = message + "\n\n— " + name + "\n" + email;
+
+      window.location.href =
+        "mailto:" + CONTACT_EMAIL +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+
+      formStatus.textContent =
+        "Aplikasi email kamu akan terbuka. Tinggal tekan kirim di sana.";
+      contactForm.reset();
+    });
+
+    const themeToggle = document.querySelector(".theme-toggle");
+    const isDarkTheme = document.documentElement.dataset.theme === "dark";
+    themeToggle.setAttribute("aria-pressed", String(isDarkTheme));
+    themeToggle.setAttribute(
+      "aria-label",
+      isDarkTheme ? "Aktifkan mode terang" : "Aktifkan mode gelap"
+    );
+
+    themeToggle.addEventListener("click", function () {
+      const nextTheme =
+        document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = nextTheme;
+      localStorage.setItem("theme", nextTheme);
+      themeToggle.setAttribute("aria-pressed", String(nextTheme === "dark"));
+      themeToggle.setAttribute(
+        "aria-label",
+        nextTheme === "dark" ? "Aktifkan mode terang" : "Aktifkan mode gelap"
+      );
+    });
+  </script>
+</body>
+</html>
