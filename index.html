@@ -595,6 +595,7 @@
       border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
+      justify-content: center; /* <- tambahkan ini */
       gap: 16px;
     }
 
@@ -604,11 +605,18 @@
       color: var(--primary);
       display: inline-flex;
       align-items: center;
+      justify-content: center; /* <- tambahkan ini */
       gap: 4px;
     }
 
     .project-link:hover {
       text-decoration: underline;
+    }
+
+    .project-btn {
+      width: 100%;
+      padding: 10px 18px;
+      font-size: 0.875rem;
     }
 
     /* =========================================
@@ -935,7 +943,7 @@
 
         <p class="contact-intro">
           Saya senang mendengar kabar darimu! Baik untuk proyek, peluang kerja
-          Junior Developer, atau sekadar menyapa - silakan tinggalkan pesan.
+          Junior Developer, atau sekadar menyapa — silakan tinggalkan pesan.
         </p>
 
         <form id="contact-form" class="contact-form" novalidate>
@@ -994,6 +1002,8 @@
         stack: ["UI/UX Design", "Mobile App", "Figma"],
         image:
           "kick_arena.jpeg",
+        // Ganti dengan link file Figma-mu
+        link: "https://www.figma.com/design/YLaM2tJ7VhRFxfbwnHhVsu/Project-ui-ux-booking-lapangan-bola?node-id=0-1&t=a91WNByVGLIxXJ2K-1"
       },
       {
         title: "Payroll Web App",
@@ -1003,7 +1013,8 @@
         stack: ["CI4", "MySQL", "CSS", "JavaScript", "HTML"],
         image:
           "payroll_web.jpeg",
-        link: "https://github.com/"
+        // Ganti dengan link repository GitHub Payroll-mu
+        link: "https://github.com/Nindya230405/Web-Penggajian-Karyawan"
       },
       {
         title: "Katalog Online",
@@ -1013,7 +1024,8 @@
         stack: ["REST API", "React"],
         image:
           "katalog_frozen.jpeg",
-        link: "https://github.com/"
+        // Ganti dengan link Vercel katalog-mu
+        link: "https://frozen-food-catalog-7ba1.vercel.app/#product-grid"
       }
     ];
 
@@ -1057,12 +1069,15 @@
       // Link project
       const links = document.createElement("div");
       links.className = "project-links";
-      const link = document.createElement("a");
-      link.className = "project-link";
-      link.href = project.link;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      links.appendChild(link);
+      if (project.link) {
+        const link = document.createElement("a");
+        link.className = "btn btn-outline project-btn";
+        link.href = project.link;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Lihat Detail";
+        links.appendChild(link);
+      }
 
       body.append(title, desc, stackContainer, links);
       card.append(thumb, body);
